@@ -1,0 +1,57 @@
+mysql> CREATE DATABASE ICT_D;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE ICT_D;
+Database changed
+mysql> CREATE TABLE STUDENT(STUDENT_ID INT,STUDENT_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> VALUES(1,'SAM'),(2,'ASIM');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | SAM          |
+|          2 | ASIM         |
++------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE STUDENT SET STUDENT_NAME='SANTO' WHERE STUDENT_ID=1;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | SANTO        |
+|          2 | ASIM         |
++------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Department (
+    ->     Department_ID INT PRIMARY KEY,
+    ->     Department_Code VARCHAR(10) UNIQUE,
+    ->     Department_Name VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> INSERT INTO Department (Department_ID, Department_Code, Department_Name)
+    -> VALUES
+    -> (1, 'CSE', 'Computer Science & Engineering'),
+    -> (2, 'EEE', 'Electrical & Electronic Engineering'),
+    -> (3, 'MECH', 'Mechanical Engineering');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> TRUNCATE TABLE Department;
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> SELECT *FROM DEPARTMENT;
+Empty set (0.00 sec)
+
+mysql> TEE C:\Users\shant\OneDrive\Desktop\DBBLAB\LAB4.TXT

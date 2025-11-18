@@ -1,0 +1,142 @@
+mysql> CREATE DATABASE ICT;
+ERROR 1007 (HY000): Can't create database 'ict'; database exists
+mysql> CREATE DATABASE ICT_B;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| ict                |
+| ict_14batch        |
+| ict_b              |
+| iit                |
+| information_schema |
+| m                  |
+| mysql              |
+| performance_schema |
+| shanto             |
+| student            |
+| sys                |
++--------------------+
+12 rows in set (0.04 sec)
+
+mysql> USE ICT_B;
+Database changed
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 2
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 2
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT,
+    -> STUDENT_NAME VARCHAR(20),
+    -> STUDENT_AGE TINYINT);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME,STUDENT_AGE)
+    -> VALUES(
+    -> 21,'MINU',12),(12,'GIPO',1),(17,'TINA',2);
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+-------------+
+| STUDENT_ID | STUDENT_NAME | STUDENT_AGE |
++------------+--------------+-------------+
+|         21 | MINU         |          12 |
+|         12 | GIPO         |           1 |
+|         17 | TINA         |           2 |
++------------+--------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> DROP TABLE ICT;
+ERROR 1051 (42S02): Unknown table 'ict_b.ict'
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| ict                |
+| ict_14batch        |
+| ict_b              |
+| iit                |
+| information_schema |
+| m                  |
+| mysql              |
+| performance_schema |
+| shanto             |
+| student            |
+| sys                |
++--------------------+
+12 rows in set (0.00 sec)
+
+mysql> DROP SHANTO;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SHANTO' at line 1
+mysql> CREATE TABLE SHANTO;
+ERROR 4028 (HY000): A table must have at least one visible column.
+mysql> CREATE DATABASE SHANTO;
+ERROR 1007 (HY000): Can't create database 'shanto'; database exists
+mysql> CREATE DATABASE SHANTO_M;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> DROP DATABASE SHANTO_M;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DROP DATABASE ICT;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| ict_14batch        |
+| ict_b              |
+| iit                |
+| information_schema |
+| m                  |
+| mysql              |
+| performance_schema |
+| shanto             |
+| student            |
+| sys                |
++--------------------+
+11 rows in set (0.00 sec)
+
+mysql> TEE  C:\Users\shant\OneDrive\Desktop\DBBLAB\LAB2\TXT;
+ERROR: 
+Unknown command '\U'.
+--------------
+
+Connection id:		10
+Current database:	ict_b
+Current user:		root@localhost
+SSL:			Cipher in use is TLS_AES_256_GCM_SHA384
+Using delimiter:	;
+Server version:		8.0.43 MySQL Community Server - GPL
+Protocol version:	10
+Connection:		localhost via TCP/IP
+Server characterset:	utf8mb4
+Db     characterset:	utf8mb4
+Client characterset:	utf8mb4
+Conn.  characterset:	utf8mb4
+TCP port:		3306
+Binary data as:		Hexadecimal
+Uptime:			6 days 14 hours 47 min 26 sec
+
+Threads: 2  Questions: 91  Slow queries: 0  Opens: 186  Flush tables: 3  Open tables: 96  Queries per second avg: 0.000
+--------------
+
+ERROR: 
+Unknown command '\O'.
+ERROR: 
+Unknown command '\D'.
+ERROR: 
+Unknown command '\D'.
+ERROR: 
+Unknown command '\L'.
+Currently logging to file 'C:\Users\shant\OneDrive\Desktop\DBBLAB\LAB1.TXT'
+    -> Terminal close -- exit!

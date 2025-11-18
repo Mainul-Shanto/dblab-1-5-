@@ -1,0 +1,232 @@
+mysql> CREATE DATABASE MINU;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE MINU;
+Database changed
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT,
+    -> STUDENT_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> VALUES(1,'SOM'),(2,'MIM');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | SOM          |
+|          2 | MIM          |
++------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT ADD STUDENT_CODE VARCHAR(9);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+--------------+
+| STUDENT_ID | STUDENT_NAME | STUDENT_CODE |
++------------+--------------+--------------+
+|          1 | SOM          | NULL         |
+|          2 | MIM          | NULL         |
++------------+--------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT DROP COLUMN STUDENT_CODE;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | SOM          |
+|          2 | MIM          |
++------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> VALUES(1,'KL');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | SOM          |
+|          2 | MIM          |
+|          1 | KL           |
++------------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT
+    -> ADD PRIMARY KEY(STUDENT_ID);
+ERROR 1062 (23000): Duplicate entry '1' for key 'student.PRIMARY'
+mysql> ALTER TABLE STUDENT
+    -> ADD PRIMARY KEY (STUDENT_ID);
+ERROR 1062 (23000): Duplicate entry '1' for key 'student.PRIMARY'
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE STUDENT(STUDENT_ID INT,STUDENT_AGE INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT AGE)
+    -> VALUES(1,3);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AGE)
+VALUES(1,3)' at line 1
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    -> VALUES(1,3);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT;
++------------+-------------+
+| STUDENT_ID | STUDENT_AGE |
++------------+-------------+
+|          1 |           3 |
++------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> VALUES(2,5);
+ERROR 1054 (42S22): Unknown column 'STUDENT_NAME' in 'field list'
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    -> VALUES(2,5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT;
++------------+-------------+
+| STUDENT_ID | STUDENT_AGE |
++------------+-------------+
+|          1 |           3 |
+|          2 |           5 |
++------------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT
+    -> ADD PRIMARY KEY (STUDENT_ID);
+Query OK, 0 rows affected (0.13 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    -> VALUES(5,5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT;
++------------+-------------+
+| STUDENT_ID | STUDENT_AGE |
++------------+-------------+
+|          1 |           3 |
+|          2 |           5 |
+|          5 |           5 |
++------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    -> VALUES(2,5);
+ERROR 1062 (23000): Duplicate entry '2' for key 'student.PRIMARY'
+mysql> CREATE TABLE HALL(HALL_ID,HALL_NAME)
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',HALL_NAME)' at line 1
+mysql> CREATE TABLE HALL(HALL_ID,HALL_NAME);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',HALL_NAME)' at line 1
+mysql> CREATE TABLE HALL(HALL_ID INT,HALL_NAME VARCHAR(10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> CREATE TABLE HALL(HALL_ID INT,HALL_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO HALL(HALL_ID,HALL_NAME)
+    -> VALUES(1,'MH'),(2,'SSB');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM HALL;
++---------+-----------+
+| HALL_ID | HALL_NAME |
++---------+-----------+
+|       1 | MH        |
+|       2 | SSB       |
++---------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT ADD FOREIGN KEY (HALL_ID) REFERENCES HALL(HALL_ID);
+ERROR 1072 (42000): Key column 'HALL_ID' doesn't exist in table
+mysql> ALTER TABLE STUDENT ADD STUDENT_ID INT;
+ERROR 1060 (42S21): Duplicate column name 'STUDENT_ID'
+mysql> ALTER TABLE STUDENT ADD STUDENT_ID INT;ALTER TABLE Student
+ERROR 1060 (42S21): Duplicate column name 'STUDENT_ID'
+    -> ADD Student_ID INT;
+ERROR 1060 (42S21): Duplicate column name 'Student_ID'
+mysql> ALTER TABLE STUDENT ADD HALL_ID INT;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO STUDENT(HALL_ID)
+    -> VALUES(1),(2);
+ERROR 1364 (HY000): Field 'STUDENT_ID' doesn't have a default value
+mysql> SELECT *FROM STUDENT;
++------------+-------------+---------+
+| STUDENT_ID | STUDENT_AGE | HALL_ID |
++------------+-------------+---------+
+|          1 |           3 |    NULL |
+|          2 |           5 |    NULL |
+|          5 |           5 |    NULL |
++------------+-------------+---------+
+3 rows in set (0.00 sec)
+
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE HALL(HALL_ID INT,HALL_NAME VARCHAR(10),HALL_ID INT);
+ERROR 1050 (42S01): Table 'hall' already exists
+mysql> CREATE TABLE STUDENT(STUDENT_ID INT,STUDENT_NAME VARCHAR(20),HALL_ID INT);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME,HALL_ID)
+    -> VALUES(1,'SKK',1),(2,'SKKSS',2);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE STUDENT ADD FOREIGN KEY (HALL_ID) REFERENCES HALL(HALL_ID);
+ERROR 1822 (HY000): Failed to add the foreign key constraint. Missing index for constraint 'student_ibfk_1' in the referenced table 'hall'
+mysql> ALTER TABLE Student
+    -> ADD FOREIGN KEY (Hall_ID)
+    -> REFERENCES Hall(Hall_ID);
+ERROR 1822 (HY000): Failed to add the foreign key constraint. Missing index for constraint 'student_ibfk_1' in the referenced table 'hall'
+mysql> ALTER TABLE Hall
+    -> ADD PRIMARY KEY (Hall_ID);
+Query OK, 0 rows affected (0.57 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> 
+mysql> ALTER TABLE Student
+    -> ADD FOREIGN KEY (Hall_ID)
+    -> REFERENCES Hall(Hall_ID);
+Query OK, 2 rows affected (0.15 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> SELECT S.STUDENT_ID,S.STUDENT_NAME,H.HALL_ID FROM STUDENT S JOIN HALL ON S.HALL_ID=H.HALL_ID;
+ERROR 1054 (42S22): Unknown column 'H.HALL_ID' in 'field list'
+mysql> SELECT *FROM HALL;
++---------+-----------+
+| HALL_ID | HALL_NAME |
++---------+-----------+
+|       1 | MH        |
+|       2 | SSB       |
++---------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT S.STUDENT_ID,S.STUDENT_NAME,H.HALL_ID FROM STUDENT S JOIN HALL H ON S.HALL_ID=H.HALL_ID;
++------------+--------------+---------+
+| STUDENT_ID | STUDENT_NAME | HALL_ID |
++------------+--------------+---------+
+|          1 | SKK          |       1 |
+|          2 | SKKSS        |       2 |
++------------+--------------+---------+
+2 rows in set (0.00 sec)
+

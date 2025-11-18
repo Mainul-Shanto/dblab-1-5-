@@ -1,0 +1,241 @@
+mysql> DROP DATABASE ICT_C;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> CREATE DATABASE ICT_C;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE ICT_C;
+Database changed
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT NOT NULL,
+    -> STUDENT_NAME VARCHAR(20));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> VALUES(1,'DIM'),(1,' ');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | DIM          |
+|          1 |              |
++------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> VALUES(1,'DIM'),(' ','LLLL ');
+ERROR 1366 (HY000): Incorrect integer value: ' ' for column 'STUDENT_ID' at row 2
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT,STUDENT_AGE TINYINT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    -> VALUES(1,1),(1,' ');
+ERROR 1366 (HY000): Incorrect integer value: ' ' for column 'STUDENT_AGE' at row 2
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    -> VALUES(1);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO STUDENT(STUDENT_ID)
+    -> VALUES(1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT NOT NULL,STUDENT_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID)
+    -> VALUES(1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | NULL         |
++------------+--------------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_NAME)
+    -> VALUES('SJJS');
+ERROR 1364 (HY000): Field 'STUDENT_ID' doesn't have a default value
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT UNIQUE,
+    -> STUDENT_NAME VARCHAR(10));
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> VALUES(1,'WE'),(1,'WDE');
+ERROR 1062 (23000): Duplicate entry '1' for key 'student.STUDENT_ID'
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    ->  VALUES(1,'WE'),(2,'WDE');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | WE           |
+|          2 | WDE          |
++------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql>  INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    ->     ->  VALUES(1,'WE'),(2,'WE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '->  VALUES(1,'WE'),(2,'WE')' at line 2
+mysql>  INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    ->  VALUES(11,'WE'),(12,'WE');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+
+| STUDENT_ID | STUDENT_NAME |
++------------+--------------+
+|          1 | WE           |
+|          2 | WDE          |
+|         11 | WE           |
+|         12 | WE           |
++------------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT,STUDENT_AGE TINYINT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME)
+    -> 
+    -> STUDENT_NAME VARCHAR(20));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUDENT_NAME VARCHAR(20))' at line 3
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT PRIMARY KEY,
+    -> STUDENT_AGE INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    ->  VALUES(11,122),(11,126);
+ERROR 1062 (23000): Duplicate entry '11' for key 'student.PRIMARY'
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_AGE)
+    ->  VALUES(11,122),(12,126);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> DROP TABLE STUDENT;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE DEPT(
+    -> DEPT_ID INT PRIMARY KEY,
+    -> DEPT_SUB VARCHAR(20));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT PRIMERY KEY,
+    -> STUDENT_NAME VARCHAR(15),
+    -> DEPT_ID,
+    -> FOREIGN KEY(DEPT_ID) REFERENCES(DEPT_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'PRIMERY KEY,
+STUDENT_NAME VARCHAR(15),
+DEPT_ID,
+FOREIGN KEY(DEPT_ID) REFERENCES(' at line 2
+mysql> CREATE TABLE STUDENT(
+    -> STUDENT_ID INT PRIMERY KEY,
+    -> STUDENT_NAME VARCHAR(15),
+    -> DEPT_ID,
+    -> FOREIGN KEY(DEPT_ID) REFERENCES DEPT(DEPT_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'PRIMERY KEY,
+STUDENT_NAME VARCHAR(15),
+DEPT_ID,
+FOREIGN KEY(DEPT_ID) REFERENCES ' at line 2
+mysql> CREATE TABLE STUDENT (
+    ->     STUDENT_ID INT PRIMARY KEY,
+    ->     STUDENT_NAME VARCHAR(15),
+    ->     DEPT_ID INT,  -- Data type added here
+    ->     FOREIGN KEY (DEPT_ID) REFERENCES DEPT(DEPT_ID)
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> INSERT INTO DEPT(DEPT_ID,DEPT_SUB)
+    -> VALUES(1,'CSE'),(2,'EEE');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM DEPT;
++---------+----------+
+| DEPT_ID | DEPT_SUB |
++---------+----------+
+|       1 | CSE      |
+|       2 | EEE      |
++---------+----------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_SUB)
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_SUB,DEPT_ID)
+    -> VALUES(1,);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 2
+mysql> INSERT INTO STUDENT(STUDENT_ID,STUDENT_NAME,DEPT_ID)
+    -> VALUES(101,'WER',1),(102,'SMMS',3);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`ict_c`.`student`, CONSTRAINT `student_ibfk_1` FOREIGN KEY (`DEPT_ID`) REFERENCES `dept` (`DEPT_ID`))
+mysql> INSERT INTO STUDENT (STUDENT_ID, STUDENT_NAME, DEPT_ID) 
+    -> VALUES (101, 'WER', 1), (102, 'SMMS', 3);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`ict_c`.`student`, CONSTRAINT `student_ibfk_1` FOREIGN KEY (`DEPT_ID`) REFERENCES `dept` (`DEPT_ID`))
+mysql> INSERT INTO STUDENT (STUDENT_ID, STUDENT_NAME, DEPT_ID)
+    -> VALUES (101, 'WER', 1), (102, 'SMMS', 3);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`ict_c`.`student`, CONSTRAINT `student_ibfk_1` FOREIGN KEY (`DEPT_ID`) REFERENCES `dept` (`DEPT_ID`))
+mysql> INSERT INTO DEPT (DEPT_ID, DEPT_NAME)
+    -> VALUES
+    -> (1, 'Physics'),
+    -> (3, 'Chemistry');
+ERROR 1054 (42S22): Unknown column 'DEPT_NAME' in 'field list'
+mysql> SELECT *FROM DEPT;
++---------+----------+
+| DEPT_ID | DEPT_SUB |
++---------+----------+
+|       1 | CSE      |
+|       2 | EEE      |
++---------+----------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT INTO STUDENT (STUDENT_ID, STUDENT_NAME, DEPT_ID)
+    -> VALUES (101, 'WER', 1), (102, 'SMMS', 2);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM STUDENT;
++------------+--------------+---------+
+| STUDENT_ID | STUDENT_NAME | DEPT_ID |
++------------+--------------+---------+
+|        101 | WER          |       1 |
+|        102 | SMMS         |       2 |
++------------+--------------+---------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT S.STUDENT_ID,S.STUDENT_NAME,D.DEPT_SUB AS DEPARTMENT FROM STUDENT S JOIN DEPT D ON S.DEPT_ID=D.DEPT_ID;
++------------+--------------+------------+
+| STUDENT_ID | STUDENT_NAME | DEPARTMENT |
++------------+--------------+------------+
+|        101 | WER          | CSE        |
+|        102 | SMMS         | EEE        |
++------------+--------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> TEE C:\Users\shant\OneDrive\Desktop\DBBLAB\LAB3.TXT
